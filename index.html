@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>For MY LOVEEE ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500&family=Pacifico&display=swap" rel="stylesheet">
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<style>
+
+html{
+scroll-behavior:smooth;
+}
+
+body{
+margin:0;
+font-family:'Poppins',sans-serif;
+background:linear-gradient(135deg,#ffd6e0,#ff8fab);
+overflow-x:hidden;
+text-align:center;
+}
+
+/* landing */
+
+.landing{
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+padding:20px;
+}
+
+h1{
+font-family:'Pacifico',cursive;
+color:#ff4d6d;
+font-size:40px;
+}
+
+button{
+padding:12px 25px;
+border:none;
+border-radius:12px;
+font-size:16px;
+cursor:pointer;
+background:#ff4d6d;
+color:white;
+margin:10px;
+}
+
+#noBtn{
+position:absolute;
+}
+
+/* password screen */
+
+.passwordScreen{
+display:none;
+padding:100px 20px;
+}
+
+input{
+padding:10px;
+border-radius:8px;
+border:1px solid #ccc;
+}
+
+/* gallery */
+
+.gallery{
+display:none;
+padding:70px 20px;
+background:#fff0f5;
+}
+
+.gallery-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:25px;
+max-width:900px;
+margin:auto;
+}
+
+.polaroid{
+background:white;
+padding:10px;
+border-radius:18px;
+box-shadow:0 8px 20px rgba(0,0,0,0.15);
+transition:0.3s;
+}
+
+.polaroid:hover{
+transform:scale(1.05);
+}
+
+.polaroid img{
+width:100%;
+height:250px;
+object-fit:cover;
+border-radius:12px;
+}
+
+.caption{
+margin-top:8px;
+font-size:14px;
+}
+
+/* secret alley */
+
+.secret{
+padding:70px 20px;
+}
+
+.note{
+background:#ffd6e0;
+padding:15px;
+margin:10px;
+border-radius:10px;
+max-width:600px;
+margin-left:auto;
+margin-right:auto;
+}
+
+/* heart cursor */
+
+.heart{
+position:fixed;
+pointer-events:none;
+animation:floatUp 1s forwards;
+}
+
+@keyframes floatUp{
+0%{opacity:1; transform:translateY(0);}
+100%{opacity:0; transform:translateY(-30px);}
+}
+
+/* mobile */
+
+@media (max-width:600px){
+
+h1{
+font-size:28px;
+}
+
+button{
+width:200px;
+}
+
+.gallery-grid{
+grid-template-columns:1fr;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- LANDING -->
+
+<section class="landing">
+
+<h1>Hello Achumaaaaa💗</h1>
+<p>I have a very important question...</p>
+
+<h2>Will you be my girlfriend? 🥺</h2>
+
+<button onclick="yes()">YES 💕</button>
+<button id="noBtn">NO 🙈</button>
+
+</section>
+
+
+<!-- PASSWORD -->
+
+<section class="passwordScreen" id="passwordScreen">
+
+<h1>Enter the secret password 🌸</h1>
+
+<input type="password" id="pass">
+
+<br><br>
+
+<button onclick="checkPassword()">Unlock</button>
+
+</section>
+
+
+<!-- GALLERY -->
+
+<section class="gallery" id="gallery">
+
+<h1>Our Memories 📸</h1>
+
+<div class="gallery-grid">
+
+<div class="polaroid">
+<img src="photo1.jpeg">
+<div class="caption">My favourite smile</div>
+</div>
+
+<div class="polaroid">
+<img src="photo2.jpeg">
+<div class="caption">Meri Maalkin</div>
+</div>
+
+<div class="polaroid">
+<img src="photo3.jpeg">
+<div class="caption">My favourite human</div>
+</div>
+
+</div>
+
+</section>
+
+
+<!-- SECRET ALLEY -->
+
+<section class="secret">
+
+<h1>Secret Alley 🌸</h1>
+
+<div class="note">Hello ji, aapka joru ka gulaam here!.</div>
+<div class="note">Hello future WIFE.</div>
+<div class="note"I Lovveeee uuuuuu sssssmmmmmmmmmm, MWAAAHHHHH 🫦.</div>
+
+<div class="note">
+I don't know what the future holds,
+but every memory with you is something I want more of ❤️
+</div>
+
+</section>
+
+
+<script>
+
+/* YES */
+
+function yes(){
+
+confetti({
+particleCount:120,
+spread:70
+});
+
+document.querySelector(".landing").style.display="none";
+document.getElementById("passwordScreen").style.display="block";
+
+}
+
+
+/* PASSWORD */
+
+function checkPassword(){
+
+let pass=document.getElementById("pass").value;
+
+if(pass==="04-12-2006"){
+
+confetti({
+particleCount:100,
+spread:60
+});
+
+document.getElementById("passwordScreen").style.display="none";
+document.getElementById("gallery").style.display="block";
+
+}
+
+else{
+
+alert("Wrong password 🥺");
+
+}
+
+}
+
+
+/* NO BUTTON ESCAPE */
+
+const noBtn=document.getElementById("noBtn");
+
+document.addEventListener("mousemove",function(e){
+
+const rect=noBtn.getBoundingClientRect();
+
+const distX=Math.abs(e.clientX-rect.left);
+const distY=Math.abs(e.clientY-rect.top);
+
+if(distX<80 && distY<50){
+
+const x=Math.random()*window.innerWidth;
+const y=Math.random()*window.innerHeight;
+
+noBtn.style.left=x+"px";
+noBtn.style.top=y+"px";
+
+}
+
+});
+
+
+/* HEART CURSOR */
+
+document.addEventListener("mousemove",function(e){
+
+let heart=document.createElement("div");
+
+heart.className="heart";
+
+const emojis=["💖","💕","🌸","❤️","✨"];
+
+heart.innerText=emojis[Math.floor(Math.random()*emojis.length)];
+
+heart.style.left=e.clientX+"px";
+heart.style.top=e.clientY+"px";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},1000);
+
+});
+
+</script>
+
+</body>
+</html>
